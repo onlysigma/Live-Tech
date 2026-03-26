@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live technologies Pvt Ltd - Premium IT Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        secondary: '#6366F1',
+                        accent: '#22D3EE',
+                        'off-white': '#F8FAFC',
+                        'slate-text': '#475569',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out infinite 3s',
+                        'glow-pulse': 'glow-pulse 4s ease-in-out infinite',
+                        'scroll': 'scroll 25s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(2deg)' },
+                        },
+                        'glow-pulse': {
+                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+                            '50%': { opacity: '0.6', transform: 'scale(1.1)' },
+                        },
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #6366F1, #22D3EE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-border {
+            background: linear-gradient(135deg, #6366F1, #22D3EE);
+            padding: 1px;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+        }
+        
+        .glass-card:hover {
+            box-shadow: 0 12px 40px rgba(99, 102, 241, 0.15);
+        }
+        
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 60px rgba(99, 102, 241, 0.3), 0 0 100px rgba(34, 211, 238, 0.2);
+        }
+        
+        .hover-glow:hover {
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.4), 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mesh-gradient {
+            background: 
+                radial-gradient(at 20% 30%, rgba(99, 102, 241, 0.12) 0px, transparent 40%),
+                radial-gradient(at 80% 20%, rgba(34, 211, 238, 0.08) 0px, transparent 40%),
+                radial-gradient(at 10% 80%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+                radial-gradient(at 70% 60%, rgba(34, 211, 238, 0.06) 0px, transparent 45%),
+                radial-gradient(at 40% 70%, rgba(99, 102, 241, 0.1) 0px, transparent 40%),
+                linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, rgba(99, 102, 241, 0.03) 50%, rgba(248, 250, 252, 0) 100%);
+        }
+        
+        .card-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+        }
+        
+        .floating-shape::after {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            border-radius: 50%;
+            background: inherit;
+            filter: blur(40px);
+            opacity: 0.5;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .carousel-container {
+            mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+        }
+        
+        .logo-item {
+            filter: grayscale(100%) brightness(1.1);
+            opacity: 0.95;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 12px 20px;
+            min-width: 140px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo-item img {
+            max-width: 100px;
+            height: auto;
+            max-height: 45px;
+        }
+        
+        .logo-item:hover {
+            filter: grayscale(0%) brightness(1.1);
+            opacity: 1;
+            transform: scale(1.08) translateY(-4px);
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 100%);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 30px rgba(99, 102, 241, 0.2);
+        }
+        
+        .logo-item span {
+            text-align: center;
+            white-space: nowrap;
+        }
+        
+        .carousel-wrapper {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.9) 50%, rgba(15, 23, 42, 0.8) 100%);
+            border-radius: 24px;
+            padding: 40px 20px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 
+                inset 0 1px 0 rgba(255,255,255,0.05),
+                0 25px 50px rgba(0,0,0,0.4),
+                0 0 100px rgba(99, 102, 241, 0.1);
+        }
+        
+        .animate-scroll {
+            will-change: transform;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #6366F1, #22D3EE);
+            z-index: 50;
+            transition: width 0.1s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6366F1 0%, #4F46E5 50%, #6366F1 100%);
+            background-size: 200% 200%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.5);
+            background-position: 100% 0;
+        }
+        
+        .btn-outline {
+            border: 2px solid #6366F1;
+            color: #6366F1;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+        
+        .btn-outline:hover::before {
+            width: 100%;
+        }
+        
+        .btn-outline:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+        
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-text bg-off-white overflow-x-hidden">
+    <!-- Scroll Progress -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
+                        <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl text-primary">Live technologies Pvt Ltd</span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-medium text-slate-text hover:text-secondary transition-colors">Services</a>
+                    <a href="#clients" class="text-sm font-medium text-slate-text hover:text-secondary transition-colors">Clients</a>
+                    <a href="#about" class="text-sm font-medium text-slate-text hover:text-secondary transition-colors">About</a>
+                    <a href="#contact" class="btn-primary px-6 py-2.5 rounded-full text-white text-sm font-medium">Contact Us</a>
+                </div>
+                
+                <button class="md:hidden" id="mobileMenuBtn">
+                    <i data-lucide="menu" class="w-6 h-6 text-primary"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden glass-card mx-4 rounded-2xl p-6" id="mobileMenu">
+            <div class="flex flex-col gap-4">
+                <a href="#services" class="text-sm font-medium text-slate-text hover:text-secondary transition-colors">Services</a>
+                <a href="#clients" class="text-sm font-medium text-slate-text hover:text-secondary transition-colors">Clients</a>
+                <a href="#about" class="text-sm font-medium text-slate-text hover:text-secondary transition-colors">About</a>
+                <a href="#contact" class="btn-primary px-6 py-3 rounded-full text-white text-sm font-medium text-center">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 mesh-gradient"></div>
+        
+        <!-- Floating Shapes -->
+        <div class="floating-shape w-96 h-96 bg-secondary/20 -top-20 -left-20 animate-float"></div>
+        <div class="floating-shape w-80 h-80 bg-accent/20 top-1/2 right-0 animate-float-delayed"></div>
+        <div class="floating-shape w-64 h-64 bg-secondary/15 bottom-20 left-1/3 animate-glow-pulse"></div>
+        
+        <!-- 3D Floating Elements -->
+        <div class="absolute right-10 lg:right-20 top-1/3 hidden lg:block">
+            <div class="relative w-64 h-64 card-3d animate-float">
+                <div class="absolute inset-0 glass-card rounded-3xl p-6 flex flex-col justify-between transform rotate-y-12 rotate-x-6 shadow-2xl">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-accent"></div>
+                        <div class="w-20 h-2 bg-slate-200 rounded-full"></div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="w-full h-2 bg-slate-100 rounded-full"></div>
+                        <div class="w-3/4 h-2 bg-slate-100 rounded-full"></div>
+                        <div class="w-1/2 h-2 bg-slate-100 rounded-full"></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center">
+                            <i data-lucide="check" class="w-4 h-4 text-accent"></i>
+                        </div>
+                        <span class="text-xs text-slate-text">System Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute left-10 lg:left-20 bottom-1/4 hidden lg:block">
+            <div class="relative w-48 h-48 card-3d animate-float-delayed">
+                <div class="absolute inset-0 glass-dark rounded-2xl p-4 flex items-center justify-center transform -rotate-y-12 shadow-2xl">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-secondary/30 to-accent/30 flex items-center justify-center">
+                        <i data-lucide="cpu" class="w-12 h-12 text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8 reveal">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span class="text-xs font-medium text-slate-text">Leading IT Solutions in Pakistan</span>
+            </div>
+            
+            <h1 class="font-display font-bold text-5xl md:text-6xl lg:text-7xl text-primary leading-tight mb-6 reveal" style="transition-delay: 0.1s;">
+                Transforming Business<br>
+                Through <span class="gradient-text">Intelligent</span> Technology
+            </h1>
+            
+            <p class="text-lg md:text-xl text-slate-text max-w-2xl mx-auto mb-10 reveal" style="transition-delay: 0.2s;">
+                Premium IT infrastructure, surveillance systems, and digital solutions tailored for enterprises that demand excellence.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal" style="transition-delay: 0.3s;">
+                <a href="#services" class="btn-primary px-8 py-4 rounded-full text-white font-medium flex items-center gap-2">
+                    Explore Solutions
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#contact" class="btn-outline px-8 py-4 rounded-full font-medium flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                    Schedule Consultation
+                </a>
+            </div>
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-8 mt-16 max-w-xl mx-auto reveal" style="transition-delay: 0.4s;">
+                <div class="text-center">
+                    <div class="font-display font-bold text-3xl md:text-4xl text-primary">150+</div>
+                    <div class="text-xs text-slate-text mt-1">Enterprise Clients</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-display font-bold text-3xl md:text-4xl gradient-text">15+</div>
+                    <div class="text-xs text-slate-text mt-1">Years Experience</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-display font-bold text-3xl md:text-4xl text-primary">24/7</div>
+                    <div class="text-xs text-slate-text mt-1">Support</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-6 h-10 border-2 border-slate-300 rounded-full flex items-start justify-center p-1">
+                <div class="w-1 h-2 bg-slate-400 rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 md:py-32 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/5 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-xs font-semibold mb-4">Our Services</span>
+                <h2 class="font-display font-bold text-4xl md:text-5xl text-primary mb-4">
+                    Our <span class="gradient-text">Services</span>
+                </h2>
+                <p class="text-slate-text max-w-2xl mx-auto">
+                    Complete IT solutions tailored to meet your business needs with reliable and cost-effective services.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 - Networking Solutions -->
+                <div class="service-card glass-card rounded-3xl p-8 hover-glow reveal group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="network" class="w-7 h-7 text-secondary"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-primary mb-3">Networking Solutions</h3>
+                    <p class="text-slate-text text-sm leading-relaxed mb-4">
+                        Complete setup and maintenance of wired and wireless networks, including structured cabling, routers, and switches.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-text">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            Structured Cabling
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            Router & Switch Setup
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            WiFi Optimization
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Service Card 2 - CCTV Surveillance Systems -->
+                <div class="service-card glass-card rounded-3xl p-8 hover-glow reveal group" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent/20 to-secondary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="w-7 h-7 text-accent"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-primary mb-3">CCTV Surveillance Systems</h3>
+                    <p class="text-slate-text text-sm leading-relaxed mb-4">
+                        Installation and support of high-quality security camera systems for homes, offices, and commercial spaces.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-text">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            HD Camera Installation
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            Remote Monitoring Setup
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            24/7 Recording Systems
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Service Card 3 - Printer & Toner Supply -->
+                <div class="service-card glass-card rounded-3xl p-8 hover-glow reveal group" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="printer" class="w-7 h-7 text-secondary"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-primary mb-3">Printer & Toner Supply</h3>
+                    <p class="text-slate-text text-sm leading-relaxed mb-4">
+                        Provision of all types of printers (laser, inkjet, multifunction) and compatible or original toner cartridges.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-text">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            Laser & Inkjet Printers
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            Original & Compatible Toner
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            Multifunction Devices
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Service Card 4 - Laptops & Desktops -->
+                <div class="service-card glass-card rounded-3xl p-8 hover-glow reveal group" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent/20 to-secondary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="monitor" class="w-7 h-7 text-accent"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-primary mb-3">Laptops & Desktops</h3>
+                    <p class="text-slate-text text-sm leading-relaxed mb-4">
+                        Sales, setup, and servicing of branded and custom-built laptops and desktop computers.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-text">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            Branded & Custom Builds
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            Hardware Upgrades
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            Repair & Maintenance
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Service Card 5 - IT Support & Maintenance -->
+                <div class="service-card glass-card rounded-3xl p-8 hover-glow reveal group" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="wrench" class="w-7 h-7 text-secondary"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-primary mb-3">IT Support & Maintenance</h3>
+                    <p class="text-slate-text text-sm leading-relaxed mb-4">
+                        Reliable technical support, troubleshooting, and regular maintenance to keep your systems running smoothly.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-text">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            24/7 Technical Support
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            System Troubleshooting
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            Preventive Maintenance
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Mission Statement Card -->
+                <div class="service-card glass-card rounded-3xl p-8 hover-glow reveal group flex flex-col justify-center" style="transition-delay: 0.3s;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent/20 to-secondary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="target" class="w-7 h-7 text-accent"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-primary mb-3">Our Commitment</h3>
+                    <p class="text-slate-text text-sm leading-relaxed">
+                        We aim to deliver reliable, cost-effective, and scalable solutions to help you stay focused on your core business.
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-white/10">
+                        <p class="text-xs text-slate-text italic">
+                            "Your success is our priority"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section id="clients" class="py-24 bg-primary relative overflow-hidden">
+        <!-- Enhanced Background Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px;"></div>
+        </div>
+        
+        <!-- Glow effects -->
+        <div class="absolute top-1/2 left-0 w-96 h-96 bg-secondary/20 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute top-1/2 right-0 w-96 h-96 bg-accent/15 rounded-full blur-[120px] translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-accent text-xs font-semibold mb-4 border border-white/10">Trusted Partners</span>
+                <h2 class="font-display font-bold text-4xl md:text-5xl text-white mb-4">
+                    Our <span class="gradient-text">Clients</span>
+                </h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">
+                    Trusted by industry leaders across finance, healthcare, education, and government sectors.
+                </p>
+            </div>
+            
+            <!-- Logo Carousel -->
+            <div class="carousel-wrapper relative reveal">
+                <div class="carousel-container overflow-hidden px-16">
+                    <div id="carouselTrack" class="flex animate-scroll hover:[animation-play-state:paused]">
+                        <!-- First set of logos -->
+                        <div class="flex items-center gap-16 px-8">
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/Pso.png" alt="PSO" class="h-12 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Pakistan State Oil</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/Prl.png" alt="Prl" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Pakistan Refinany Limited</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/tcp.jfif" alt="Tcp" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Trading Corporation OF Pakistan</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/Ku.jfif" alt="ku" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Karachi University</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/Ahl.png" alt="AHL" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Arif Habib Limited</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/ssfr.png" alt="SSFR" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Sana Safinaz</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/Nbp.jfif" alt="Nbp" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">National Bank Of Pakistan</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/Ideas.png" alt="Ideas" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Ideas</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/pnsc.png" alt="PNSC" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Pakistan National Shipping Of Pakistan</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/hPS.png" alt="HPS" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Habib Public School</span>
+                            </div>
+                        </div>
+                        <!-- Duplicate for seamless loop -->
+                        <div class="flex items-center gap-16 px-8">
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/Pso.png" alt="PSO" class="h-12 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Pakistan State Oil</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/Prl.png" alt="Prl" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Pakistan Refinany Limited</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/tcp.jfif" alt="Tcp" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Trading Corporation OF Pakistan</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/Ku.jfif" alt="ku" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Karachi University</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/Ahl.png" alt="AHL" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Arif Habib Limited</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/ssfr.png" alt="SSFR" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Sana Safinaz</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/Nbp.jfif" alt="Nbp" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">National Bank Of Pakistan</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/Ideas.png" alt="Ideas" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Ideas</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/pnsc.png" alt="PNSC" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Pakistan National Shipping Of Pakistan</span>
+                            </div>
+                            <div class="logo-item flex flex-col items-center justify-center px-4 py-3">
+                                <img src="./Img/hPS.png" alt="HPS" class="h-10 w-auto object-contain mb-2">
+                                <span class="text-xs text-white/60 font-medium">Habib Public School</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 md:py-24 relative">
+        <div class="absolute inset-0 mesh-gradient opacity-50"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 md:mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-xs font-semibold mb-4">About Us</span>
+                <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-primary mb-4">
+                    Live technologies <span class="gradient-text">Pvt Ltd</span>
+                </h2>
+                <p class="text-slate-text max-w-2xl mx-auto text-base md:text-lg">
+                    Your trusted partner for comprehensive IT solutions
+                </p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="glass-card rounded-2xl md:rounded-3xl p-6 md:p-10 shadow-xl reveal">
+                    <h3 class="font-display font-bold text-xl md:text-2xl text-primary mb-4">Our Story</h3>
+                    <p class="text-slate-text mb-5 leading-relaxed text-sm md:text-base">
+                        Live technologies is a leading IT solutions provider dedicated to delivering comprehensive technology services for businesses and individuals. We specialize in networking, CCTV systems, printer supplies, computer sales, and IT support.
+                    </p>
+                    <p class="text-slate-text mb-6 leading-relaxed text-sm md:text-base">
+                        With skilled professionals and a customer-focused approach, we deliver fast, efficient, and dependable IT services. Whether you're a small business or large enterprise, we're your trusted technology partner.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="award" class="w-5 h-5 text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-semibold text-primary text-sm">Certified</h4>
+                                <p class="text-slate-text text-xs">TP Link & Hikvision</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent/20 to-secondary/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="users" class="w-5 h-5 text-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-semibold text-primary text-sm">25+ Experts</h4>
+                                <p class="text-slate-text text-xs">Professional Team</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-semibold text-primary text-sm">12 Years</h4>
+                                <p class="text-slate-text text-xs">Experience</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How We Work Section -->
+    <section id="process" class="py-16 md:py-24 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/5 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 md:mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-xs font-semibold mb-4">Our Process</span>
+                <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-primary mb-4">
+                    How We <span class="gradient-text">Work</span>
+                </h2>
+                <p class="text-slate-text max-w-2xl mx-auto text-base md:text-lg">
+                    A simple, transparent process designed to deliver the best results for your business
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Step 1 -->
+                <div class="glass-card rounded-2xl md:rounded-3xl p-6 md:p-8 hover-glow reveal group relative">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                        1
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="ear" class="w-7 h-7 text-secondary"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-primary mb-3">Understanding Your Needs</h3>
+                    <p class="text-slate-text text-sm leading-relaxed">
+                        We begin by listening. Every project starts with a clear understanding of your business requirements and goals. This helps us design the right solution tailored specifically to your needs.
+                    </p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="glass-card rounded-2xl md:rounded-3xl p-6 md:p-8 hover-glow reveal group relative" style="transition-delay: 0.1s;">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 rounded-full bg-gradient-to-br from-accent to-secondary flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                        2
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent/20 to-secondary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="lightbulb" class="w-7 h-7 text-accent"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-primary mb-3">Providing the Right Solution</h3>
+                    <p class="text-slate-text text-sm leading-relaxed">
+                        Once we know what you need, our expert team crafts the most efficient and cost-effective solution — whether it's networking, surveillance, or hardware support — with the right tools and technology.
+                    </p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="glass-card rounded-2xl md:rounded-3xl p-6 md:p-8 hover-glow reveal group relative" style="transition-delay: 0.2s;">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                        3
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="check-circle" class="w-7 h-7 text-secondary"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-primary mb-3">Reliable Execution & Support</h3>
+                    <p class="text-slate-text text-sm leading-relaxed">
+                        After implementation, we ensure everything runs smoothly through testing, delivery, and after-sales support. Our job isn't done until you're fully satisfied and everything is working seamlessly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section id="contact" class="py-24 md:py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-primary"></div>
+        <div class="absolute inset-0 mesh-gradient opacity-30"></div>
+        
+        <div class="max-w-5xl mx-auto px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-dark mb-8 reveal">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span class="text-xs font-medium text-white/80">Available for New Projects</span>
+            </div>
+            
+            <h2 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-white mb-6 reveal" style="transition-delay: 0.1s;">
+                Ready to Transform<br>
+                <span class="gradient-text">Your Technology?</span>
+            </h2>
+            
+            <p class="text-white/70 max-w-2xl mx-auto mb-10 text-lg reveal" style="transition-delay: 0.2s;">
+                Schedule a free consultation with our experts and discover how we can elevate your business infrastructure.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal" style="transition-delay: 0.3s;">
+                <a href="mailto:info@livetech.pk" class="btn-primary px-8 py-4 rounded-full text-white font-medium flex items-center gap-2">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                    info@livetech.pk
+                </a>
+                <a href="tel:+923001234567" class="glass-dark px-8 py-4 rounded-full text-white font-medium flex items-center gap-2 hover:bg-white/10 transition-colors">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    +92 300 123 4567
+                </a>
+            </div>
+            
+            <!-- Contact Info Cards -->
+            <div class="grid md:grid-cols-3 gap-6 mt-16">
+                <div class="glass-dark rounded-2xl p-6 reveal" style="transition-delay: 0.4s;">
+                    <div class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-secondary"></i>
+                    </div>
+                    <h4 class="font-display font-semibold text-white mb-2">Visit Us</h4>
+                    <p class="text-white/60 text-sm">
+                        123 Tech Boulevard, Phase 6<br>
+                        DHA, Karachi 75500<br>
+                        Pakistan
+                    </p>
+                </div>
+                
+                <div class="glass-dark rounded-2xl p-6 reveal" style="transition-delay: 0.5s;">
+                    <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="clock" class="w-6 h-6 text-accent"></i>
+                    </div>
+                    <h4 class="font-display font-semibold text-white mb-2">Working Hours</h4>
+                    <p class="text-white/60 text-sm">
+                        Mon - Fri: 9:00 AM - 6:00 PM<br>
+                        Saturday: 10:00 AM - 2:00 PM<br>
+                        Sunday: Closed
+                    </p>
+                </div>
+                
+                <div class="glass-dark rounded-2xl p-6 reveal" style="transition-delay: 0.6s;">
+                    <div class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="message-circle" class="w-6 h-6 text-secondary"></i>
+                    </div>
+                    <h4 class="font-display font-semibold text-white mb-2">24/7 Support</h4>
+                    <p class="text-white/60 text-sm">
+                        Emergency hotline always available<br>
+                        for critical system issues<br>
+                        and immediate assistance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
+                            <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl text-white">Live technologies Pvt Ltd</span>
+                    </div>
+                    <p class="text-white/60 text-sm max-w-sm mb-6">
+                        Premium IT solutions provider in Pakistan, delivering excellence in surveillance, infrastructure, and digital transformation since 2012.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full glass-dark flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5 text-white/80"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full glass-dark flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5 text-white/80"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full glass-dark flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5 text-white/80"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-display font-semibold text-white mb-4">Services</h4>
+                    <ul class="space-y-3 text-sm text-white/60">
+                        <li><a href="#" class="hover:text-white transition-colors">Surveillance Systems</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">IT Infrastructure</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Digital Displays</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Access Control</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">IT Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-display font-semibold text-white mb-4">Company</h4>
+                    <ul class="space-y-3 text-sm text-white/60">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Our Team</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-white/40 text-sm">
+                    © 2024 Live technologies Pvt Ltd. All rights reserved.
+                </p>
+                <div class="flex gap-6 text-sm text-white/40">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollIndicator').style.width = scrollPercent + '%';
+        });
+
+        // Navbar background on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-card', 'shadow-lg');
+            } else {
+                navbar.classList.remove('glass-card', 'shadow-lg');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for floating shapes (subtle)
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.floating-shape');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 10;
+                const xOffset = (x - 0.5) * speed;
+                const yOffset = (y - 0.5) * speed;
+                shape.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+
+        // Smooth carousel animation for mobile
+        const carouselTrack = document.getElementById('carouselTrack');
+        let isMobile = window.innerWidth <= 768;
+        let animationId = null;
+        let isPaused = false;
+        let position = 0;
+        const mobileSpeed = 0.5;
+        let firstSetWidth = 0;
+        
+        function getFirstSetWidth() {
+            const firstSet = carouselTrack.querySelector('.flex');
+            return firstSet ? firstSet.offsetWidth : 2000;
+        }
+        
+        function animateCarousel() {
+            if (isPaused) {
+                animationId = requestAnimationFrame(animateCarousel);
+                return;
+            }
+            position -= mobileSpeed;
+            if (Math.abs(position) >= firstSetWidth) {
+                position = 0;
+            }
+            carouselTrack.style.transform = `translateX(${position}px)`;
+            animationId = requestAnimationFrame(animateCarousel);
+        }
+        
+        function stopJsAnimation() {
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+        }
+        
+        function startJsAnimation() {
+            if (!animationId && isMobile) {
+                firstSetWidth = getFirstSetWidth();
+                animateCarousel();
+            }
+        }
+        
+        function switchToMobile() {
+            isMobile = true;
+            carouselTrack.style.animation = 'none';
+            carouselTrack.style.transform = `translateX(${position}px)`;
+            startJsAnimation();
+        }
+        
+        function switchToDesktop() {
+            isMobile = false;
+            stopJsAnimation();
+            position = 0;
+            carouselTrack.style.transform = '';
+            carouselTrack.style.animation = '';
+        }
+        
+        function checkAndSwitch() {
+            const currentlyMobile = window.innerWidth <= 768;
+            if (currentlyMobile && !isMobile) {
+                switchToMobile();
+            } else if (!currentlyMobile && isMobile) {
+                switchToDesktop();
+            }
+        }
+        
+        // Hover pause
+        carouselTrack.addEventListener('mouseenter', () => {
+            isPaused = true;
+            if (!isMobile) {
+                carouselTrack.style.animationPlayState = 'paused';
+            }
+        });
+        
+        carouselTrack.addEventListener('mouseleave', () => {
+            isPaused = false;
+            if (!isMobile) {
+                carouselTrack.style.animationPlayState = 'running';
+            }
+        });
+        
+        // Handle resize
+        window.addEventListener('resize', () => {
+            checkAndSwitch();
+        });
+        
+        // Initial setup
+        if (isMobile) {
+            switchToMobile();
+        }
+    </script>
+</body>
+</html>
